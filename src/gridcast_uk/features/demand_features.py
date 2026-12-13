@@ -1,7 +1,16 @@
+"""Calendar and historical demand features for day-ahead forecasting."""
+
 import numpy as np
 import pandas as pd
 
 from holidays import country_holidays
+
+from gridcast_uk.features.feature_config import (
+    TARGET,
+    TIMEZONE,
+    FORECAST_HORIZON_HOURS,
+    DEMAND_LAGS,
+)
 
 def add_calendar_features(
     df: pd.DataFrame,
@@ -48,42 +57,6 @@ def add_calendar_features(
     )
     
     return df
-
-def add_demand_lag(
-    df: pd.DataFrame,
-    lag_days: int,
-    column_name: str,
-) -> pd.DataFrame:
-    source = df[
-        [
-            "settlement_date",
-            "settlement_period",
-            "national_demand_mw",
-        ]
-    ].copy()
-
-    source["settlement_date"] = (
-        source["settlement_date"]
-        + pd.Timedelta(days=lag_days)
-    )
-
-    source = source.rename(
-        columns={
-            "national_demand_mw": column_name
-        }
-    )
-
-    result = df.merge(
-        source,
-        on=[
-            "settlement_date",
-            "settlement_period",
-        ],
-        how="left",
-        validate="one_to_one",
-    )
-
-    return result
 
 def add_holiday_features(
     df: pd.DataFrame,
@@ -167,35 +140,107 @@ def add_holiday_features(
     return df
 
 def build_demand_features(
-    df: pd.DataFrame,
+    demand: pd.DataFrame,
 ) -> pd.DataFrame:
-    df = df.copy()
+    """Construct calendar and historical demand features.
 
+    Align historical demand using exact elapsed-time
+    differences in UTC.
+
+    Require every source settlement interval to end
+    no later than the nominal forecast origin.
+
+    Actual historical publication latency remains
+    unverified.
+    """
+
+    # Select only the target and timestamp.
+    # Exclude contemporaneous generation, interconnector
+    # flows and other potentially unavailable variables.
+    df = demand[
+        ["settlement_start", TARGET]
+    ].copy()
+
+    # Use GB local time for calendar features.
+    df["settlement_start"] = (
+        pd.to_datetime(
+            df["settlement_start"],
+            utc=True,
+        ).dt.tz_convert(TIMEZONE)
+    )
+
+    df = df.sort_values(
+        "settlement_start"
+    ).reset_index(drop=True)
+
+    # Use UTC for elapsed-time calculations to avoid
+    # daylight saving time alignment problems.
+    utc = pd.DatetimeIndex(
+        df["settlement_start"]
+    ).tz_convert("UTC")
+
+    if utc.has_duplicates or utc.hasnans:
+        raise ValueError("Invalid demand timestamps.")
+
+    # Require a continuous half-hourly demand series.
+    expected = pd.date_range(
+        utc.min(),
+        utc.max(),
+        freq="30min",
+    )
+
+    if not utc.equals(expected):
+        raise ValueError("Demand coverage is incomplete.")
+
+    # Construct calendar and regional holiday features.
     df = add_calendar_features(df)
-
     df = add_holiday_features(df)
 
-    df = add_demand_lag(
-        df=df,
-        lag_days=1,
-        column_name="demand_lag_1d_mw",
+    # Define the nominal 24-hour forecast origin.
+    df["forecast_origin"] = (
+        utc - pd.Timedelta(
+            hours=FORECAST_HORIZON_HOURS
+        )
     )
 
-    df = add_demand_lag(
-        df=df,
-        lag_days=2,
-        column_name="demand_lag_2d_mw",
+    # Create a timestamp-indexed historical demand series.
+    demand_lookup = pd.Series(
+        df[TARGET].to_numpy(),
+        index=utc,
     )
 
-    df = add_demand_lag(
-        df=df,
-        lag_days=7,
-        column_name="demand_lag_7d_mw",
-    )
+    for name, hours in DEMAND_LAGS.items():
 
-    df["demand_change_1d_mw"] = (
-        df["demand_lag_1d_mw"]
-        - df["demand_lag_2d_mw"]
-    )
+        source_time = utc - pd.Timedelta(hours=hours)
+
+        # Historical demand represents a half-hour
+        # settlement interval, not an instantaneous value.
+        source_end = source_time + pd.Timedelta(minutes=30)
+
+        # Prevent access to settlement intervals that
+        # have not ended by the forecast origin.
+        if (
+            source_end
+            > pd.DatetimeIndex(df["forecast_origin"])
+        ).any():
+            raise ValueError(
+                f"Demand timing violation: {name}"
+            )
+
+        # Retrieve demand at the exact historical timestamp.
+        df[name] = demand_lookup.reindex(
+            source_time
+        ).to_numpy()
+
+        # Missing lag values should occur only at the
+        # beginning of the available historical series.
+        expected_missing = int(hours * 2)
+        actual_missing = df[name].isna().sum()
+
+        if actual_missing != expected_missing:
+            raise ValueError(
+                f"Unexpected missing values in {name}: "
+                f"{actual_missing}"
+            )
 
     return df
