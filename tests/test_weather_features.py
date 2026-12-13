@@ -112,6 +112,13 @@ def test_weather_alignment_without_interpolation(sample_weather):
 
     for column in builder["DEMAND_LAGS"]:
         demand[column] = 25000.0
+    
+    # Supply synthetic historical demand predictors
+    # required by the extended production feature schema.
+    # Their numerical correctness is tested separately
+    # in test_historical_demand_features.py.
+    for column in builder["HISTORICAL_DEMAND_FEATURES"]:
+        demand[column] = 0.0
 
     result = merge_features(
         demand,

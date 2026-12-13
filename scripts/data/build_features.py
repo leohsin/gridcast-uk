@@ -7,6 +7,7 @@ import pandas as pd
 
 from gridcast_uk.features.demand_features import (
     build_demand_features,
+    add_historical_demand_features,
 )
 
 from gridcast_uk.features.weather_features import (
@@ -26,6 +27,7 @@ from gridcast_uk.features.feature_config import (
     RECENT_LAGS,
     WEATHER_FEATURES,
     FEATURE_GROUPS,
+    HISTORICAL_DEMAND_FEATURES,
 )
 
 # Resolve canonical dataset paths relative to
@@ -73,6 +75,7 @@ def merge_features(demand_features, weather_features):
         CALENDAR_FEATURES
         + list(DEMAND_LAGS)
         + WEATHER_FEATURES
+        + HISTORICAL_DEMAND_FEATURES
     )
 
     # Explicit allowlist: retain only approved inputs
@@ -102,6 +105,7 @@ def validate_features(df, demand):
         CALENDAR_FEATURES
         + list(DEMAND_LAGS)
         + WEATHER_FEATURES
+        + HISTORICAL_DEMAND_FEATURES
     )
 
     if np.isinf(df[feature_columns]).any().any():
@@ -184,9 +188,19 @@ def main():
         PROCESSED_DIR / "weather.parquet"
     )
 
+    # Construct the original demand predictors.
     demand_features = build_demand_features(demand)
+
+    # Extend the demand dataset with validated historical
+    # statistics under both information assumptions.
+    demand_features = add_historical_demand_features(
+    demand_features
+    )
+
+    # Construct regional weather predictors.
     weather_features = build_weather_features(weather)
 
+    # Merge the demand and weather predictors.
     features = merge_features(
         demand_features,
         weather_features,

@@ -244,3 +244,89 @@ def build_demand_features(
             )
 
     return df
+
+def add_historical_demand_features(
+    df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Construct additional historical demand predictors.
+
+    Derive rolling statistics and historical comparisons
+    from existing, temporally aligned demand lag columns.
+
+    Require complete rolling windows and preserve missing
+    values during the initial historical warm-up period.
+    """
+
+    df = df.copy()
+
+    # Separate historical information assumptions.
+    anchor_columns = {
+        "conservative": "demand_lag_14d_mw",
+        "recent": "demand_lag_24_5h_mw",
+    }
+
+    # Convert window lengths to half-hourly observations.
+    windows = {
+        "24h": 48,
+        "7d": 336,
+    }
+
+    for scenario, anchor in anchor_columns.items():
+
+        for window_name, window_size in windows.items():
+
+            # The lagged series already enforces the
+            # relevant historical information cutoff.
+            rolling = df[anchor].rolling(
+                window=window_size,
+                min_periods=window_size,
+            )
+
+            df[
+                f"demand_{scenario}_mean_{window_name}_mw"
+            ] = rolling.mean()
+
+            # Population standard deviation measures
+            # variability within the historical window.
+            df[
+                f"demand_{scenario}_std_{window_name}_mw"
+            ] = rolling.std(ddof=0)
+
+    # Average corresponding historical weekly demand.
+    conservative_weekly_lags = [
+        "demand_lag_14d_mw",
+        "demand_lag_21d_mw",
+        "demand_lag_28d_mw",
+    ]
+
+    recent_weekly_lags = [
+        "demand_lag_7d_mw",
+        "demand_lag_14d_mw",
+        "demand_lag_21d_mw",
+        "demand_lag_28d_mw",
+    ]
+
+    # Do not calculate partial averages when any
+    # required historical observation is missing.
+    df["demand_conservative_weekly_mean_mw"] = (
+        df[conservative_weekly_lags]
+        .mean(axis=1, skipna=False)
+    )
+
+    df["demand_recent_weekly_mean_mw"] = (
+        df[recent_weekly_lags]
+        .mean(axis=1, skipna=False)
+    )
+
+    # Capture changes between historical periods.
+    df["demand_conservative_change_14d_mw"] = (
+        df["demand_lag_14d_mw"]
+        - df["demand_lag_28d_mw"]
+    )
+
+    df["demand_recent_change_7d_mw"] = (
+        df["demand_lag_7d_mw"]
+        - df["demand_lag_14d_mw"]
+    )
+
+    return df

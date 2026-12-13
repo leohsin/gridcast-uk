@@ -123,3 +123,52 @@ FEATURE_GROUPS = {
         + RECENT_LAGS
         + WEATHER_FEATURES,
 }
+
+# Additional historical demand predictors using
+# the conservative information cutoff.
+CONSERVATIVE_HISTORICAL_FEATURES = [
+    "demand_conservative_mean_24h_mw",
+    "demand_conservative_std_24h_mw",
+    "demand_conservative_mean_7d_mw",
+    "demand_conservative_std_7d_mw",
+    "demand_conservative_weekly_mean_mw",
+    "demand_conservative_change_14d_mw",
+]
+
+
+# Additional historical demand predictors requiring
+# stronger assumptions about timely data availability.
+RECENT_HISTORICAL_FEATURES = [
+    "demand_recent_mean_24h_mw",
+    "demand_recent_std_24h_mw",
+    "demand_recent_mean_7d_mw",
+    "demand_recent_std_7d_mw",
+    "demand_recent_weekly_mean_mw",
+    "demand_recent_change_7d_mw",
+]
+
+
+HISTORICAL_DEMAND_FEATURES = (
+    CONSERVATIVE_HISTORICAL_FEATURES
+    + RECENT_HISTORICAL_FEATURES
+)
+
+# Extend the original feature groups without replacing
+# them, enabling controlled ablation experiments.
+FEATURE_GROUPS.update({
+    "conservative_extended":
+        FEATURE_GROUPS["conservative"]
+        + CONSERVATIVE_HISTORICAL_FEATURES,
+
+    "recent_demand_extended":
+        FEATURE_GROUPS["recent_demand"]
+        + HISTORICAL_DEMAND_FEATURES,
+
+    "conservative_weather_extended":
+        FEATURE_GROUPS["conservative_weather"]
+        + CONSERVATIVE_HISTORICAL_FEATURES,
+
+    "recent_demand_weather_extended":
+        FEATURE_GROUPS["recent_demand_weather"]
+        + HISTORICAL_DEMAND_FEATURES,
+})
