@@ -33,6 +33,21 @@ Weather forecasts cover eight locations:
 - Glasgow
 - Edinburgh
 
+### Modelling Coverage
+
+Complete regional weather coverage is available
+throughout the established modelling period.
+
+| Period | Demand observations | Complete weather observations | Coverage |
+|---|---:|---:|---:|
+| Training: 7 March – 31 December 2024 | 14,400 | 14,400 | 100% |
+| Validation: January – December 2025 | 17,520 | 17,520 | 100% |
+| Evaluation: January – 22 November 2026 | 15,648 | 15,648 | 100% |
+| Total | 47,568 | 47,568 | 100% |
+
+Missing weather forecasts before the modelling start
+date are preserved rather than imputed.
+
 ## Directory Structure
 
 ```text
@@ -124,7 +139,37 @@ uv run --locked python scripts/data/build_features.py
 - Retain radiation quality-control flags.
 - Preserve unavailable forecasts without automatic imputation.
 
-The current dataset contains 33 flagged radiation observations.
+### Solar Radiation Source Validation
+
+The original implementation used instantaneous solar
+radiation forecasts.
+
+Exploratory analysis identified systematic radiation
+spikes around sunrise. A solar-position-dependent
+plausibility audit identified 326 additional suspicious
+forecasts beyond the 32 previously invalid forecasts
+within the development period.
+
+Direct API comparisons reproduced the three largest
+investigated anomalies, confirming that these values
+were present in the upstream API response.
+
+Hourly averaged radiation forecasts were subsequently
+evaluated as an alternative and exhibited substantially
+more physically consistent behaviour.
+
+The entire radiation series was replaced with
+`shortwave_radiation_previous_day1`, preserving a
+consistent measurement definition across all observations.
+
+The migration recovered 60 previously incomplete
+modelling observations without imputation.
+
+All non-radiation weather values and forecasting
+features were verified to remain identical.
+
+The current dataset contains zero radiation values
+flagged by the existing numerical quality-control rule.
 
 Full regional weather modelling begins on 7 March 2024 because of limited forecast availability during early 2024.
 
@@ -145,7 +190,31 @@ Demand lags are aligned using exact UTC timestamps.
 
 Calendar and holiday features use Europe/London local time.
 
-Hourly weather forecasts are aligned to the preceding hour of each half-hourly target without interpolation.
+Hourly weather forecasts are aligned to the preceding
+hourly timestamp of each half-hourly target without
+interpolation.
+
+Temperature, cloud cover and wind speed correspond to
+the forecast valid timestamp.
+
+Solar radiation represents the forecast average over
+the hour preceding that valid timestamp.
+
+All weather features retain a nominal 24-hour forecast
+lead time. Actual historical forecast publication
+latency remains unverified.
+
+### Weather Variables
+
+| API variable | Description | Unit |
+|---|---|---|
+| `temperature_2m_previous_day1` | Forecast temperature at 2 metres | °C |
+| `shortwave_radiation_previous_day1` | Forecast average shortwave radiation over the preceding hour | W/m² |
+| `cloud_cover_previous_day1` | Forecast cloud cover | % |
+| `wind_speed_10m_previous_day1` | Forecast wind speed at 10 metres | km/h |
+
+All weather variables represent archived forecasts
+rather than realised weather observations.
 
 ## Limitations
 

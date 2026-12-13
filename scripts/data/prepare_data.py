@@ -161,12 +161,13 @@ WEATHER_LOCATIONS = {
 
 WEATHER_COLUMNS = [
     "temperature_2m_previous_day1",
-    "shortwave_radiation_instant_previous_day1",
+    "shortwave_radiation_previous_day1",
     "cloud_cover_previous_day1",
     "wind_speed_10m_previous_day1",
 ]
 
-RADIATION = "shortwave_radiation_instant_previous_day1"
+# Use archived hourly averaged radiation forecasts.
+RADIATION = "shortwave_radiation_previous_day1"
 CLOUD = "cloud_cover_previous_day1"
 WIND = "wind_speed_10m_previous_day1"
 

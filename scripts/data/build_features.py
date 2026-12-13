@@ -31,12 +31,20 @@ LOCATIONS = [
     "newcastle",
 ]
 
+# Map archived forecast variables to consistent
+# modelling feature names.
 WEATHER_MAPPING = {
-    "temperature_2m_previous_day1": "temperature_c",
-    "shortwave_radiation_instant_previous_day1":
+    "temperature_2m_previous_day1":
+        "temperature_c",
+
+    "shortwave_radiation_previous_day1":
         "shortwave_radiation",
-    "cloud_cover_previous_day1": "cloud_cover_pct",
-    "wind_speed_10m_previous_day1": "wind_speed",
+
+    "cloud_cover_previous_day1":
+        "cloud_cover_pct",
+
+    "wind_speed_10m_previous_day1":
+        "wind_speed",
 }
 
 CALENDAR_FEATURES = [

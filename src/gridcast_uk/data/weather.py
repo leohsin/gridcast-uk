@@ -17,7 +17,7 @@ def fetch_previous_day_weather_forecast(
 ) -> pd.DataFrame:
     hourly_variables = [
         "temperature_2m_previous_day1",
-        "shortwave_radiation_instant_previous_day1",
+        "shortwave_radiation_previous_day1",
         "cloud_cover_previous_day1",
         "wind_speed_10m_previous_day1",
     ]
@@ -113,7 +113,7 @@ def aggregate_gb_weather(
                 "mean",
             ),
             forecast_shortwave_radiation=(
-                "shortwave_radiation_instant_previous_day1",
+                "shortwave_radiation_previous_day1",
                 "mean",
             ),
             forecast_cloud_cover_pct=(
