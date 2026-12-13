@@ -20,7 +20,7 @@ Evaluation cutoff: 22 November 2026.
 |---|---|---:|---:|
 | Demand | Jan 2021 – Nov 2026 | 103,296 | 25 |
 | Weather | Jan 2024 – Nov 2026 | 202,952 | 7 |
-| Features | Jan 2021 – Nov 2026 | 103,296 | 51 |
+| Features | Jan 2021 – Nov 2026 | 103,296 | 81 |
 
 Weather forecasts cover eight locations:
 
@@ -177,7 +177,8 @@ Full regional weather modelling begins on 7 March 2024 because of limited foreca
 
 The forecasting task uses a nominal 24-hour prediction horizon.
 
-Four feature configurations are available:
+The four original baseline configurations are retained
+for controlled comparisons:
 
 | Configuration | Features |
 |---|---:|
@@ -233,3 +234,24 @@ Pipeline scripts protect existing output files from accidental overwrites. Archi
 ```bash
 uv run --locked python -m pytest -v
 ```
+
+### Extended Feature Inventory
+
+The forecasting pipeline defines 77 candidate predictors
+across seven feature families:
+
+- Calendar features (9)
+- Historical demand lags (6)
+- Historical demand transformations (12)
+- Individual regional weather forecasts (32)
+- Nonlinear temperature features (3)
+- Spatial weather aggregation (7)
+- Calendar and weather interactions (8)
+
+The pipeline defines 22 experimental feature groups
+for controlled forecasting comparisons.
+
+See the [Feature Registry](FEATURE_REGISTRY.md)
+for detailed definitions, temporal alignment,
+missing-value policies and information availability
+assumptions.

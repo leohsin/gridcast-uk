@@ -271,3 +271,53 @@ for representation, columns in WEATHER_REPRESENTATIONS.items():
         FEATURE_GROUPS["recent_demand_extended"]
         + columns
     )
+
+# Calendar-only interactions do not require
+# weather forecast availability.
+CALENDAR_INTERACTION_FEATURES = [
+    "weekend_x_hour_sin",
+    "weekend_x_hour_cos",
+]
+
+
+# Interactions between weather conditions and
+# the cyclical representation of local time.
+WEATHER_INTERACTION_FEATURES = [
+    "heating_x_hour_sin",
+    "heating_x_hour_cos",
+    "cooling_x_hour_sin",
+    "cooling_x_hour_cos",
+    "radiation_x_hour_sin",
+    "radiation_x_hour_cos",
+]
+
+
+INTERACTION_FEATURES = (
+    CALENDAR_INTERACTION_FEATURES
+    + WEATHER_INTERACTION_FEATURES
+)
+
+
+# Preserve existing experimental configurations
+# for controlled comparisons.
+FEATURE_GROUPS.update({
+    "conservative_calendar_interactions":
+        FEATURE_GROUPS["conservative_extended"]
+        + CALENDAR_INTERACTION_FEATURES,
+
+    "recent_demand_calendar_interactions":
+        FEATURE_GROUPS["recent_demand_extended"]
+        + CALENDAR_INTERACTION_FEATURES,
+
+    "conservative_weather_interactions":
+        FEATURE_GROUPS[
+            "conservative_weather_mean_dispersion_nonlinear"
+        ]
+        + INTERACTION_FEATURES,
+
+    "recent_demand_weather_interactions":
+        FEATURE_GROUPS[
+            "recent_demand_weather_mean_dispersion_nonlinear"
+        ]
+        + INTERACTION_FEATURES,
+})

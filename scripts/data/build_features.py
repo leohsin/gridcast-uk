@@ -16,6 +16,10 @@ from gridcast_uk.features.weather_features import (
     add_spatial_weather_features,
 )
 
+from gridcast_uk.features.interaction_features import (
+    add_interaction_features,
+)
+
 from gridcast_uk.features.feature_config import (
     TARGET,
     TIMEZONE,
@@ -32,6 +36,7 @@ from gridcast_uk.features.feature_config import (
     HISTORICAL_DEMAND_FEATURES,
     TEMPERATURE_FEATURES,
     SPATIAL_WEATHER_FEATURES,
+    INTERACTION_FEATURES,
 )
 
 # Resolve canonical dataset paths relative to
@@ -68,6 +73,10 @@ def merge_features(demand_features, weather_features):
         validate="many_to_one",
     )
 
+    # Construct calendar-weather interactions only
+    # after aligning weather and demand timestamps.
+    df = add_interaction_features(df)
+
     metadata = [
         "settlement_start",
         "forecast_origin",
@@ -82,6 +91,7 @@ def merge_features(demand_features, weather_features):
         + HISTORICAL_DEMAND_FEATURES
         + TEMPERATURE_FEATURES
         + SPATIAL_WEATHER_FEATURES
+        + INTERACTION_FEATURES
     )
 
     # Explicit allowlist: retain only approved inputs
@@ -114,6 +124,7 @@ def validate_features(df, demand):
         + HISTORICAL_DEMAND_FEATURES
         + TEMPERATURE_FEATURES
         + SPATIAL_WEATHER_FEATURES
+        + INTERACTION_FEATURES
     )
 
     if np.isinf(df[feature_columns]).any().any():
