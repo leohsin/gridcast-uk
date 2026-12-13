@@ -57,3 +57,51 @@ def build_weather_features(
     # Preserve the approved feature ordering and
     # chronological timestamp ordering.
     return wide[WEATHER_FEATURES].sort_index()
+
+def add_temperature_features(
+    df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Construct nonlinear regional temperature predictors.
+
+    Use equally weighted regional mean temperature
+    and piecewise linear heating and cooling deviations.
+
+    Thresholds are motivated by development-period EDA.
+
+    Preserve missing values when any required regional
+    temperature forecast is unavailable.
+    """
+
+    df = df.copy()
+
+    # Identify the eight regional temperature predictors.
+    temperature_columns = [
+        f"{location}_temperature_c"
+        for location in LOCATIONS
+    ]
+
+    # Initial thresholds motivated by exploratory analysis.
+    heating_threshold = 15.0
+    cooling_threshold = 21.0
+
+    # Require forecasts from all eight locations.
+    # Avoid changing the geographical representation
+    # when regional observations are missing.
+    df["temperature_mean_c"] = (
+        df[temperature_columns]
+        .mean(axis=1, skipna=False)
+    )
+
+    # Measure temperature deviation below the
+    # proposed heating threshold.
+    df["temperature_heating_deviation_c"] = (
+        heating_threshold - df["temperature_mean_c"]
+    ).clip(lower=0)
+
+    # Measure temperature deviation above the
+    # proposed cooling threshold.
+    df["temperature_cooling_deviation_c"] = (
+        df["temperature_mean_c"] - cooling_threshold
+    ).clip(lower=0)
+
+    return df

@@ -172,3 +172,24 @@ FEATURE_GROUPS.update({
         FEATURE_GROUPS["recent_demand_weather"]
         + HISTORICAL_DEMAND_FEATURES,
 })
+
+# Nonlinear temperature predictors motivated by
+# the development-period weather EDA.
+TEMPERATURE_FEATURES = [
+    "temperature_mean_c",
+    "temperature_heating_deviation_c",
+    "temperature_cooling_deviation_c",
+]
+
+
+# Extend the weather-enabled configurations while
+# preserving the existing experimental baselines.
+FEATURE_GROUPS.update({
+    "conservative_weather_nonlinear":
+        FEATURE_GROUPS["conservative_weather_extended"]
+        + TEMPERATURE_FEATURES,
+
+    "recent_demand_weather_nonlinear":
+        FEATURE_GROUPS["recent_demand_weather_extended"]
+        + TEMPERATURE_FEATURES,
+})

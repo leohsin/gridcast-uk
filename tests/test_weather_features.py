@@ -89,6 +89,12 @@ def test_weather_alignment_without_interpolation(sample_weather):
         sample_weather
     )
 
+    # Construct the additional temperature predictors
+    # required by the extended production schema.
+    weather_features = builder["add_temperature_features"](
+        weather_features
+    )
+
     target_times = pd.date_range(
         "2025-03-27 06:00",
         periods=4,
