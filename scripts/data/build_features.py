@@ -13,6 +13,7 @@ from gridcast_uk.features.demand_features import (
 from gridcast_uk.features.weather_features import (
     build_weather_features,
     add_temperature_features,
+    add_spatial_weather_features,
 )
 
 from gridcast_uk.features.feature_config import (
@@ -30,6 +31,7 @@ from gridcast_uk.features.feature_config import (
     FEATURE_GROUPS,
     HISTORICAL_DEMAND_FEATURES,
     TEMPERATURE_FEATURES,
+    SPATIAL_WEATHER_FEATURES,
 )
 
 # Resolve canonical dataset paths relative to
@@ -79,6 +81,7 @@ def merge_features(demand_features, weather_features):
         + WEATHER_FEATURES
         + HISTORICAL_DEMAND_FEATURES
         + TEMPERATURE_FEATURES
+        + SPATIAL_WEATHER_FEATURES
     )
 
     # Explicit allowlist: retain only approved inputs
@@ -110,6 +113,7 @@ def validate_features(df, demand):
         + WEATHER_FEATURES
         + HISTORICAL_DEMAND_FEATURES
         + TEMPERATURE_FEATURES
+        + SPATIAL_WEATHER_FEATURES
     )
 
     if np.isinf(df[feature_columns]).any().any():
@@ -207,6 +211,11 @@ def main():
     # Add nonlinear temperature representations using
     # forecasts available at the same valid timestamp.
     weather_features = add_temperature_features(
+        weather_features
+    )
+
+    # Construct regional means and spatial dispersion.
+    weather_features = add_spatial_weather_features(
         weather_features
     )
 

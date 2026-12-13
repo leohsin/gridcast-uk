@@ -95,6 +95,17 @@ def test_weather_alignment_without_interpolation(sample_weather):
         weather_features
     )
 
+    # Supply spatial weather predictors required by
+    # the complete production feature schema.
+    weather_features = builder["add_spatial_weather_features"](
+    weather_features
+    )
+    
+    # Construct regional means and spatial dispersion.
+    weather_features = builder["add_spatial_weather_features"](
+    weather_features
+    )
+
     target_times = pd.date_range(
         "2025-03-27 06:00",
         periods=4,

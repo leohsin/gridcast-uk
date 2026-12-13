@@ -193,3 +193,81 @@ FEATURE_GROUPS.update({
         FEATURE_GROUPS["recent_demand_weather_extended"]
         + TEMPERATURE_FEATURES,
 })
+
+# Additional regional aggregation and spatial
+# dispersion predictors.
+SPATIAL_WEATHER_FEATURES = [
+    "temperature_spatial_std_c",
+    "shortwave_radiation_mean_wm2",
+    "shortwave_radiation_spatial_std_wm2",
+    "cloud_cover_mean_pct",
+    "cloud_cover_spatial_std_pct",
+    "wind_speed_mean_kmh",
+    "wind_speed_spatial_std_kmh",
+]
+
+
+# Compact representation of regional weather conditions.
+WEATHER_MEAN_FEATURES = [
+    "temperature_mean_c",
+    "shortwave_radiation_mean_wm2",
+    "cloud_cover_mean_pct",
+    "wind_speed_mean_kmh",
+]
+
+
+# Geographical variability across the eight locations.
+WEATHER_DISPERSION_FEATURES = [
+    "temperature_spatial_std_c",
+    "shortwave_radiation_spatial_std_wm2",
+    "cloud_cover_spatial_std_pct",
+    "wind_speed_spatial_std_kmh",
+]
+
+
+# Nonlinear transformations excluding mean temperature,
+# which is already included in WEATHER_MEAN_FEATURES.
+TEMPERATURE_DEVIATION_FEATURES = [
+    "temperature_heating_deviation_c",
+    "temperature_cooling_deviation_c",
+]
+
+
+# Alternative weather representations for controlled
+# experiments under identical demand information.
+WEATHER_REPRESENTATIONS = {
+    "mean":
+        WEATHER_MEAN_FEATURES,
+
+    "mean_dispersion":
+        WEATHER_MEAN_FEATURES
+        + WEATHER_DISPERSION_FEATURES,
+
+    "mean_nonlinear":
+        WEATHER_MEAN_FEATURES
+        + TEMPERATURE_DEVIATION_FEATURES,
+
+    "mean_dispersion_nonlinear":
+        WEATHER_MEAN_FEATURES
+        + WEATHER_DISPERSION_FEATURES
+        + TEMPERATURE_DEVIATION_FEATURES,
+}
+
+
+# Construct alternative weather configurations under
+# both historical demand availability assumptions.
+for representation, columns in WEATHER_REPRESENTATIONS.items():
+
+    FEATURE_GROUPS[
+        f"conservative_weather_{representation}"
+    ] = (
+        FEATURE_GROUPS["conservative_extended"]
+        + columns
+    )
+
+    FEATURE_GROUPS[
+        f"recent_demand_weather_{representation}"
+    ] = (
+        FEATURE_GROUPS["recent_demand_extended"]
+        + columns
+    )

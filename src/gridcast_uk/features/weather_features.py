@@ -105,3 +105,71 @@ def add_temperature_features(
     ).clip(lower=0)
 
     return df
+
+def add_spatial_weather_features(
+    df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Construct regional weather aggregation features.
+
+    Calculate equally weighted regional means and
+    population standard deviations across the eight
+    selected locations at each forecast timestamp.
+
+    Require complete regional observations and
+    preserve missing values without imputation.
+
+    Mean temperature is constructed separately
+    by add_temperature_features().
+    """
+
+    df = df.copy()
+
+    # Map regional weather column suffixes to
+    # their aggregated feature names.
+    variable_configs = {
+        "temperature_c": {
+            "mean": None,
+            "std": "temperature_spatial_std_c",
+        },
+        "shortwave_radiation": {
+            "mean": "shortwave_radiation_mean_wm2",
+            "std": "shortwave_radiation_spatial_std_wm2",
+        },
+        "cloud_cover_pct": {
+            "mean": "cloud_cover_mean_pct",
+            "std": "cloud_cover_spatial_std_pct",
+        },
+        "wind_speed": {
+            "mean": "wind_speed_mean_kmh",
+            "std": "wind_speed_spatial_std_kmh",
+        },
+    }
+
+    for variable, config in variable_configs.items():
+
+        # Select the eight regional forecasts
+        # belonging to the same weather variable.
+        columns = [
+            f"{location}_{variable}"
+            for location in LOCATIONS
+        ]
+
+        regional = df[columns]
+
+        # Calculate the equally weighted regional mean.
+        # Temperature mean is already implemented.
+        if config["mean"] is not None:
+            df[config["mean"]] = regional.mean(
+                axis=1,
+                skipna=False,
+            )
+
+        # Measure geographical dispersion at each
+        # forecast timestamp, not temporal variability.
+        df[config["std"]] = regional.std(
+            axis=1,
+            ddof=0,
+            skipna=False,
+        )
+
+    return df
