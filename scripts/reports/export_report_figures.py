@@ -98,6 +98,12 @@ FIGURE_SPECS = [
         0,
         1,
     ),
+    (
+    "conditional_accuracy.png",
+    "Forecasting accuracy across demand and weather conditions",
+    0,
+    1,
+    ),
 ]
 
 DEMAND_FIGURE_SPECS = [
@@ -301,7 +307,7 @@ def main():
         for _, specs in notebook_specs
     )
 
-    assert expected_count == 17
+    assert expected_count == 18
     assert len(records) == expected_count
 
     filenames = [

@@ -168,5 +168,15 @@
     "height_px": 648,
     "size_bytes": 50093,
     "sha256": "0e7ea5c91688ab28d2b1f853bf0b4239ca4d1863ecf275c6279e00cf080bdea9"
+  },
+  {
+    "filename": "conditional_accuracy.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 75,
+    "image_index": 0,
+    "width_px": 1776,
+    "height_px": 1458,
+    "size_bytes": 190282,
+    "sha256": "2fdc31f4cde980dc2438f1977bbb3f195198cfac93956f23b27c309dbce76871"
   }
 ]
