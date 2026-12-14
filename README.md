@@ -1,4 +1,5 @@
 # GridCast UK
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Streamlit-0F766E?style=for-the-badge&logo=streamlit&logoColor=white)](https://gridcast-uk.streamlit.app/)
 
 **24-hour-ahead electricity demand forecasting for Great Britain**
 
