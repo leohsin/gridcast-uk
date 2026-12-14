@@ -1,0 +1,3 @@
+# Preserve PDF documents as binary artifacts.
+# Disable text conversion, textual diffs and textual merges.
+*.pdf binary
