@@ -1,0 +1,14 @@
+model,scenario,feature_group,n_features,mae_rank,initial_mae_mw,initial_rmse_mw,relative_mae_gap_pct,selection_reason
+hist_gradient_boosting,conservative,conservative_weather_extended,50,1,1426.3849951167222,2044.1679067792631,0.0,top_3_mae
+hist_gradient_boosting,conservative,conservative_weather_nonlinear,53,2,1430.5250947560717,2052.96332011607,0.2902512052162187,top_3_mae
+hist_gradient_boosting,conservative,conservative_weather,44,3,1435.5253293281614,2073.5865053395123,0.6408041477393267,top_3_mae;compact_within_5pct
+hist_gradient_boosting,recent_demand,recent_demand_weather,47,1,1141.510049227115,1573.4567609531964,0.0,top_3_mae
+hist_gradient_boosting,recent_demand,recent_demand_weather_extended,59,2,1144.4915869034396,1566.4427701183229,0.26119241598823173,top_3_mae
+hist_gradient_boosting,recent_demand,recent_demand_weather_nonlinear,62,3,1144.6249339407204,1573.882223536839,0.2728740509743588,top_3_mae
+hist_gradient_boosting,recent_demand,recent_demand_weather_mean,31,6,1181.5054337990612,1626.4205315168206,3.5037260161683292,compact_within_5pct
+ridge,conservative,conservative_weather_interactions,36,1,1366.837579493353,1815.772192998822,0.0,top_3_mae
+ridge,conservative,conservative_weather_nonlinear,53,2,1392.5882805131855,1836.5699975554269,1.883962030761377,top_3_mae
+ridge,conservative,conservative_weather_mean_nonlinear,24,3,1413.4417902133227,1875.2820660534965,3.4096377959731416,top_3_mae;compact_within_5pct
+ridge,recent_demand,recent_demand_weather_nonlinear,62,1,1148.7414437273649,1496.1157355125335,0.0,top_3_mae
+ridge,recent_demand,recent_demand_weather_interactions,45,2,1150.015432744446,1500.8701155901365,0.110903025570952,top_3_mae
+ridge,recent_demand,recent_demand_weather_mean_nonlinear,33,3,1177.2922420430093,1543.7956833166222,2.485398126057392,top_3_mae;compact_within_5pct
