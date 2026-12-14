@@ -1,0 +1,172 @@
+[
+  {
+    "filename": "historical_demand.png",
+    "source_notebook": "01_demand_eda.ipynb",
+    "cell_index": 13,
+    "image_index": 0,
+    "width_px": 1788,
+    "height_px": 708,
+    "size_bytes": 263720,
+    "sha256": "ac09b6277ab05c5179471e37ad169a15781324505dc816c6df8672f3d24314ae"
+  },
+  {
+    "filename": "seasonal_intraday_demand.png",
+    "source_notebook": "01_demand_eda.ipynb",
+    "cell_index": 30,
+    "image_index": 0,
+    "width_px": 1668,
+    "height_px": 708,
+    "size_bytes": 131966,
+    "sha256": "9b0f2d65b0c27e7c17e9c8e36de630d3877545a7e0adcb853d0bc7d299bf9f44"
+  },
+  {
+    "filename": "calendar_demand_profiles.png",
+    "source_notebook": "01_demand_eda.ipynb",
+    "cell_index": 43,
+    "image_index": 0,
+    "width_px": 1668,
+    "height_px": 708,
+    "size_bytes": 121315,
+    "sha256": "6aab08745d10044f5deaed784e86911282fea7d45289197abb723de7e2be5bd0"
+  },
+  {
+    "filename": "solar_radiation_validation.png",
+    "source_notebook": "02_weather_eda.ipynb",
+    "cell_index": 18,
+    "image_index": 0,
+    "width_px": 1428,
+    "height_px": 588,
+    "size_bytes": 62887,
+    "sha256": "a1ac5dfd0135778263380cc772890b72aa8501623b448cacab869459e98afed7"
+  },
+  {
+    "filename": "temperature_demand.png",
+    "source_notebook": "02_weather_eda.ipynb",
+    "cell_index": 49,
+    "image_index": 0,
+    "width_px": 1786,
+    "height_px": 711,
+    "size_bytes": 178786,
+    "sha256": "10e24e7e2daf88a8a0544fda8760c85eb25cdb9402c29e84756d9541a2a6a0b7"
+  },
+  {
+    "filename": "radiation_demand.png",
+    "source_notebook": "02_weather_eda.ipynb",
+    "cell_index": 60,
+    "image_index": 0,
+    "width_px": 1788,
+    "height_px": 711,
+    "size_bytes": 171522,
+    "sha256": "bf1d2c1217a5c9ae8190b9fcf8645473dbd2f9d2ce831d005a554176310b30a7"
+  },
+  {
+    "filename": "information_availability.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 8,
+    "image_index": 0,
+    "width_px": 1544,
+    "height_px": 542,
+    "size_bytes": 44688,
+    "sha256": "e0ce1ac8cf8c1428dbd5bd32681f0cba55558ebbd2cecd198eb77f004b6a87d3"
+  },
+  {
+    "filename": "chronological_splits.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 11,
+    "image_index": 0,
+    "width_px": 1544,
+    "height_px": 452,
+    "size_bytes": 47361,
+    "sha256": "71b3ebef4cd4e6e08f57ca662d53b88516b571430e9818330f0de2e37af4c7e1"
+  },
+  {
+    "filename": "initial_model_comparison.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 21,
+    "image_index": 0,
+    "width_px": 1544,
+    "height_px": 596,
+    "size_bytes": 50578,
+    "sha256": "09c544f36eb4755d12295194f81f0991fcb10fbe9eb8bbcf4fc54f4f7868ea9f"
+  },
+  {
+    "filename": "feature_ablation.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 28,
+    "image_index": 0,
+    "width_px": 1664,
+    "height_px": 878,
+    "size_bytes": 83061,
+    "sha256": "ef5adf64bd396d59cbcd06bebd87a1dfee4caa565f4ad01aef4ce6aa14266a54"
+  },
+  {
+    "filename": "final_performance.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 51,
+    "image_index": 0,
+    "width_px": 1544,
+    "height_px": 944,
+    "size_bytes": 77008,
+    "sha256": "55ce4b54d7f2a3567e5ebf5bbe3a0c2e0031e38c453fd0ac9a7d38ef1ef68db4"
+  },
+  {
+    "filename": "actual_vs_predicted.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 54,
+    "image_index": 0,
+    "width_px": 1664,
+    "height_px": 1062,
+    "size_bytes": 307458,
+    "sha256": "94001339efaa3ed68a8bee4752d9a78dbc2af132b5b06b9bab006412a8aea8c8"
+  },
+  {
+    "filename": "bootstrap_confidence_intervals.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 60,
+    "image_index": 0,
+    "width_px": 1546,
+    "height_px": 835,
+    "size_bytes": 71587,
+    "sha256": "4d071348cd2e9fe13c2ebb853c5166dc4bfbfa887e1dde60c9cb0ecc691141ee"
+  },
+  {
+    "filename": "intraday_errors.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 70,
+    "image_index": 0,
+    "width_px": 1664,
+    "height_px": 941,
+    "size_bytes": 173981,
+    "sha256": "05c29694c15d88cc32730f0ebcf01631fcb724431559991aeaf5e9fe92a87bef"
+  },
+  {
+    "filename": "conditional_bias.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 76,
+    "image_index": 0,
+    "width_px": 1777,
+    "height_px": 573,
+    "size_bytes": 115232,
+    "sha256": "0a4dcde7330b949fcf36020d23daae014a098b2f798b315aa90fe131fb882ab4"
+  },
+  {
+    "filename": "easter_case_study.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 84,
+    "image_index": 1,
+    "width_px": 1784,
+    "height_px": 946,
+    "size_bytes": 274625,
+    "sha256": "bfc2873eda12ff93aea9cd2e0f8085567ddc0fda793d38c505547e0b377b0032"
+  },
+  {
+    "filename": "grouped_importance.png",
+    "source_notebook": "03_model_development.ipynb",
+    "cell_index": 91,
+    "image_index": 0,
+    "width_px": 1664,
+    "height_px": 648,
+    "size_bytes": 50093,
+    "sha256": "0e7ea5c91688ab28d2b1f853bf0b4239ca4d1863ecf275c6279e00cf080bdea9"
+  }
+]
