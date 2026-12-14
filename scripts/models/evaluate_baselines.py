@@ -26,6 +26,10 @@ FEATURE_PATH = (
     ROOT / "data" / "processed" / "features.parquet"
 )
 
+RESULTS_DIR = (
+    ROOT / "reports" / "results" / "validation"
+)
+
 
 def main():
 
@@ -100,6 +104,17 @@ def main():
 
     print("\n=== BEST BASELINE PER SCENARIO ===")
     print(best.round(3).to_string(index=False))
+    # Persist full-precision validation results.
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    output_path = RESULTS_DIR / "baselines.csv"
+
+    results.to_csv(
+        output_path,
+        index=False,
+    )
+
+    print(f"\nResults saved to: {output_path}")
 
     print("\n2026 forecasting performance evaluated: NO")
 
