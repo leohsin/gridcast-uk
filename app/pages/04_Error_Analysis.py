@@ -4,6 +4,16 @@ import logging
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+
+import sys
+from pathlib import Path
+
+# Ensure local modules are importable on Streamlit Community Cloud.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    
 from app import components as ui, theme
 from app.data_access import MODELS, SCENARIO_LABELS, DISPLAY_TZ, TIME, ORIGIN, filter_dates, load_result
 from app.error_analysis import METRICS, GROUPS, BANDS, validate_partition, ordered_groups, daily_diagnostics
