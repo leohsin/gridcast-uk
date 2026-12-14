@@ -1,4 +1,5 @@
 """Evaluate initial Ridge models on chronological validation data."""
+import argparse
 
 from pathlib import Path
 
@@ -51,15 +52,47 @@ REFERENCE_BASELINES = {
 
 # Start with the original four feature configurations
 # before evaluating additional engineered predictors.
-EXPERIMENTS = {
+INITIAL_EXPERIMENTS = {
     "conservative": "conservative",
     "conservative_weather": "conservative",
     "recent_demand": "recent_demand",
     "recent_demand_weather": "recent_demand",
 }
 
+# Include every registered feature configuration
+# in the controlled feature ablation experiment.
+ABLATION_EXPERIMENTS = {
+    feature_group: (
+        "recent_demand"
+        if feature_group.startswith("recent_demand")
+        else "conservative"
+    )
+    for feature_group in FEATURE_GROUPS
+}
+
 
 def main():
+
+    parser = argparse.ArgumentParser(
+        description=(
+            "Evaluate Ridge forecasting models "
+            "on chronological validation data."
+        )
+    )
+
+    parser.add_argument(
+        "--stage",
+        choices=["initial", "ablation"],
+        default="initial",
+        help="Select the experimental feature configurations.",
+    )
+
+    args = parser.parse_args()
+
+    if args.stage == "initial":
+        experiments = INITIAL_EXPERIMENTS
+    else:
+        experiments = ABLATION_EXPERIMENTS
 
     features = pd.read_parquet(FEATURE_PATH)
 
@@ -92,7 +125,7 @@ def main():
 
     records = []
 
-    for feature_group, scenario in EXPERIMENTS.items():
+    for feature_group, scenario in experiments.items():
 
         columns = FEATURE_GROUPS[feature_group]
 
@@ -145,7 +178,8 @@ def main():
 
     # All experiments must use identical training
     # and validation observations.
-    assert len(results) == 4
+    assert len(results) == len(experiments)
+    assert results["feature_group"].is_unique
 
     assert (
         results["n_training"] == len(train)
@@ -181,7 +215,10 @@ def main():
         "mae_improvement_pct",
     ]
 
-    print("\n=== INITIAL RIDGE VALIDATION RESULTS ===")
+    print(
+    f"\n=== RIDGE {args.stage.upper()} "
+    "VALIDATION RESULTS ==="
+    )
 
     print(
         results[display_columns]
@@ -195,7 +232,9 @@ def main():
         exist_ok=True,
     )
 
-    output_path = RESULTS_DIR / "ridge_initial.csv"
+    output_path = (
+    RESULTS_DIR / f"ridge_{args.stage}.csv"
+    )
 
     results.to_csv(
         output_path,
