@@ -327,7 +327,7 @@ def main():
             display[numeric_columns].round(2)
         )
 
-print(display.to_string(index=False))
+    print(display.to_string(index=False))
 
     print("\n=== WORST FORECASTING DAYS ===")
 
