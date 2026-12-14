@@ -1,3 +1,10 @@
 # Preserve PDF documents as binary artifacts.
 # Disable text conversion, textual diffs and textual merges.
 *.pdf binary
+# Preserve Parquet datasets as binary artifacts.
+*.parquet binary
+
+# Preserve fingerprinted research artifact bytes.
+reports/results/final_model_config.json -text whitespace=cr-at-eol
+reports/results/evaluation/final_metrics.csv -text whitespace=cr-at-eol
+reports/results/validation/hyperparameter_final_per_candidate.csv -text whitespace=cr-at-eol

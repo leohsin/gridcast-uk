@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "timezone": "UTC",
+  "display_timezone": "Europe/London",
+  "target": "national_demand_mw",
+  "model_ids": [
+    "conservative__weekly_average_3",
+    "conservative__ridge",
+    "conservative__hist_gradient_boosting",
+    "recent_demand__persistence_24_5h",
+    "recent_demand__ridge",
+    "recent_demand__hist_gradient_boosting"
+  ],
+  "evaluation_protocol": {
+    "validation_start": "2025-01-01T00:00:00+00:00",
+    "evaluation_start": "2026-01-01T00:00:00+00:00",
+    "evaluation_end_exclusive": "2026-11-23T00:00:00+00:00",
+    "label_publication_buffer_days": 13,
+    "forecast_horizon_hours": 24,
+    "settlement_duration_minutes": 30,
+    "training_strategy": "fixed_model",
+    "n_initial_training": 13728,
+    "n_validation_selection": 16848,
+    "n_final_training": 31248,
+    "n_final_evaluation": 15648
+  },
+  "sources": {
+    "demand": {
+      "path": "data/processed/demand.parquet",
+      "sha256": "8cbdfc86352174be99deb87595f1b3e09028bf02463795d6295b905e827272c8"
+    },
+    "predictions": {
+      "path": "data/processed/final_predictions.parquet",
+      "sha256": "ea15b269c6e0ea0b270a9ccdc61cbf5f49f23cba2bb7cab0e07ed5f2ac2f505f"
+    },
+    "features": {
+      "path": "data/processed/features.parquet",
+      "sha256": "323ab28b5a337a2caab02354d26ab2cc7325caf44092861ce47d7c4a71081d8f"
+    },
+    "model_manifest": {
+      "path": "reports/results/final_model_config.json",
+      "sha256": "39f9748cd39f80bc9f7496ab8d4bb2906fd4868cb9e3855b49d79e051216d4c9"
+    },
+    "metrics": {
+      "path": "reports/results/evaluation/final_metrics.csv",
+      "sha256": "d6c49ee083f1564b2f1b3f0e2ec7a7ddc559a75c52a1c67999a8b6b393f4ece9"
+    }
+  },
+  "files": {
+    "historical_demand.parquet": {
+      "rows": 103296,
+      "columns": [
+        "settlement_start",
+        "national_demand_mw"
+      ],
+      "start_utc": "2021-01-01T00:00:00+00:00",
+      "end_utc": "2026-11-22T23:30:00+00:00",
+      "size_bytes": 1152494,
+      "sha256": "ac84aa85b8fbba4208f1075a8a0a9f111bcedb116504afc5ad3f62800321b254"
+    },
+    "evaluation_predictions.parquet": {
+      "rows": 15648,
+      "columns": [
+        "settlement_start",
+        "forecast_origin",
+        "national_demand_mw",
+        "conservative__weekly_average_3",
+        "conservative__ridge",
+        "conservative__hist_gradient_boosting",
+        "recent_demand__persistence_24_5h",
+        "recent_demand__ridge",
+        "recent_demand__hist_gradient_boosting"
+      ],
+      "start_utc": "2026-01-01T00:00:00+00:00",
+      "end_utc": "2026-11-22T23:30:00+00:00",
+      "size_bytes": 1025075,
+      "sha256": "e78119073e9aade1474ddcba690972e1352d5518aa4da9bcebf79776953a455e"
+    }
+  }
+}
